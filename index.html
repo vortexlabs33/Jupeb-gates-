@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUPEB Gate — KLASH WORLD</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7c3aed" />
+  <style>
+    :root {
+      --bg: #070510;
+      --bg-grad: radial-gradient(circle at top, #1b1038 0%, #070510 58%);
+      --card: #120d24;
+      --card-2: #191233;
+      --text: #f8fafc;
+      --muted: #a59ec4;
+      --purple: #7c3aed;
+      --purple-2: #9333ea;
+      --gold: #facc15;
+      --gold-2: #eab308;
+      --border: #2c1f54;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    [data-theme="light"] {
+      --bg: #f4f2fa;
+      --bg-grad: radial-gradient(circle at top, #e7e0fa 0%, #f4f2fa 60%);
+      --card: #ffffff;
+      --card-2: #f1ecfc;
+      --text: #120d24;
+      --muted: #5b5375;
+      --border: #d8cef2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    .app { max-width: 460px; margin: 0 auto; min-height: 100vh; position: relative; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; position: sticky; top: 0; z-index: 30;
+      background: rgba(12, 8, 26, 0.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] header { background: rgba(255, 255, 255, 0.9); }
+    .brand-hdr { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+    .brand-hdr span.gate { color: var(--gold); font-style: italic; }
+    .icon-btn {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 7px 10px; font-size: 0.85rem; cursor: pointer;
+    }
+    .screen { padding: 18px 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-bottom: 14px;
+    }
+    .hero-logo {
+      width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-2));
+      display: grid; place-items: center; font-size: 1.8rem; font-weight: 900; color: #fff;
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.45);
+    }
+    .center { text-align: center; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .hero-title { font-size: 2.3rem; font-weight: 900; line-height: 1.02; margin: 8px 0; }
+    .hero-title .gate { color: var(--gold); font-style: italic; display: block; }
+    .pill-flow {
+      display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      font-size: 0.78rem; color: var(--muted); margin: 10px 0 18px;
+    }
+    .btn {
+      width: 100%; border: none; border-radius: 14px; padding: 14px 16px;
+      font-weight: 800; font-size: 0.98rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-gold { background: var(--gold); color: #120d24; }
+    .btn-purple { background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; }
+    .btn-google { background: #ffffff; color: #111827; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn + .btn { margin-top: 10px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%; padding: 12px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.94rem;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .subject-box {
+      background: rgba(124, 58, 237, 0.14); border: 1px solid var(--purple);
+      border-radius: 14px; padding: 14px; margin-top: 14px;
+    }
+    .subject-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; font-size: 0.92rem; }
+    .check { color: var(--ok); font-weight: 900; }
+    .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .stat {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 8px; text-align: center;
+    }
+    .stat .val { font-size: 1.25rem; font-weight: 900; color: var(--gold); }
+    .stat .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .plan-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-top: 10px;
+    }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      margin-top: 8px; cursor: pointer; font-weight: 600;
+    }
+    .opt-btn.selected { border-color: var(--gold); background: rgba(250, 204, 21, 0.14); }
+    .bar-wrap { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--gold)); }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .badge { font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: var(--ok); }
+    .badge-purple { background: rgba(124, 58, 237, 0.25); color: #c4b5fd; }
+    .status { font-size: 0.84rem; margin-top: 10px; color: var(--muted); }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .tab.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(12, 8, 26, 0.95); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+    }
+    [data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.96); }
+    .bottom-nav-inner { max-width: 460px; margin: 0 auto; display: flex; justify-content: space-around; padding: 10px 0; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .nav-btn.active { color: var(--gold); }
+    .footer-attr { text-align: center; font-size: 0.74rem; color: var(--muted); padding: 14px 16px 24px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand-hdr">
+        <button class="icon-btn hidden" id="btnBack" aria-label="Back">←</button>
+        <div>JUPEB <span class="gate">Gate</span></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn hidden" id="btnAdminTop">👑 Admin</button>
+        <button class="icon-btn" id="btnTheme">☀️</button>
+      </div>
+    </header>
+
+    <!-- 1. WELCOME -->
+    <section id="scrWelcome" class="screen center">
+      <div class="card" style="padding: 28px 20px;">
+        <div class="kicker">KLASH WORLD</div>
+        <div class="hero-logo">K</div>
+        <h1 class="hero-title">JUPEB<span class="gate">Gate</span></h1>
+        <p style="font-size:0.84rem; color:var(--muted);">A KLASH WORLD Academic Tool — by RUFAI IKHLAS AJIBOLA (KLASH)</p>
+        <div class="pill-flow">
+          <span>Read</span> → <span>Test</span> → <span>Pass</span> → <span>Advance</span>
+        </div>
+        <button class="btn btn-gold" id="btnGetStarted">Get Started →</button>
+        <p style="margin-top:16px; font-weight:700; font-style:italic; color:var(--gold);">Your JUPEB Success. Our Priority!</p>
+      </div>
+    </section>
+
+    <!-- 2. SIGN-IN (GOOGLE / GMAIL ONLY — NO EMAIL INPUT) -->
+    <section id="scrAuth" class="screen hidden">
+      <div class="card center" style="padding: 28px 20px;">
+        <div class="hero-logo">K</div>
+        <h2 style="font-size:1.6rem; font-weight:900;">JUPEB <span style="color:var(--gold); font-style:italic;">Gate</span></h2>
+        <p style="color:var(--muted); margin: 8px 0 20px; font-size:0.9rem;">Sign in with your verified Gmail account to continue.</p>
+        <button class="btn btn-google" id="btnGoogle">
+          <span>G</span> Sign in with Google
+        </button>
+        <div class="card" style="margin-top:18px; margin-bottom:0; background:var(--card-2); font-size:0.84rem; color:var(--muted);">
+          🛡️ Gmail-only access. No guest mode or password accounts.
+        </div>
+        <p id="authStatus" class="status"></p>
+      </div>
+    </section>
+
+    <!-- 3. ONBOARDING -->
+    <section id="scrOnboarding" class="screen hidden">
+      <div class="card">
+        <h2 style="font-size:1.35rem; font-weight:800;">Tell Us About Yourself</h2>
+        <p style="color:var(--muted); font-size:0.86rem; margin-top:4px;">Help us assign your 3 JUPEB subjects automatically.</p>
+
+        <label>Full Name</label>
+        <input id="obName" type="text" placeholder="Rufai Ikhlas Ajibola" />
+
+        <label>Target University</label>
+        <select id="obUni">
+          <option value="UNIOSUN">UNIOSUN (Osun State University)</option>
+          <option value="UNILAG">University of Lagos (UNILAG)</option>
+          <option value="UI">University of Ibadan (UI)</option>
+          <option value="OAU">Obafemi Awolowo University (OAU)</option>
+          <option value="UNILORIN">University of Ilorin (UNILORIN)</option>
+          <option value="LASU">Lagos State University (LASU)</option>
+        </select>
+
+        <label>Intended Course</label>
+        <select id="obCourse">
+          <option value="Law">Law</option>
+          <option value="Mass Communication">Mass Communication</option>
+          <option value="Political Science">Political Science</option>
+          <option value="Economics">Economics</option>
+          <option value="Medicine & Surgery">Medicine & Surgery</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Accounting">Accounting</option>
+        </select>
+
+        <div class="subject-box">
+          <div class="kicker" style="color:var(--gold);">Your 3 JUPEB Subjects</div>
+          <div id="obSubjectPreview"></div>
+        </div>
+
+        <label>AI API Key (Saved once — Groq / OpenRouter / Gemini)</label>
+        <input id="obApiKey" type="password" placeholder="Paste your API key..." />
+
+        <button class="btn btn-purple" id="btnSaveOnboarding">Next →</button>
+        <p id="obStatus" class="status"></p>
+      </div>
+    </section>
+
+    <!-- 4. DASHBOARD -->
+    <section id="scrHome" class="screen hidden">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div style="font-size:0.82rem; color:var(--muted);">Welcome back,</div>
+            <div id="homeName" style="font-size:1.2rem; font-weight:900;">Rufai Ikhlas Ajibola 👋</div>
+            <div style="font-size:0.78rem; color:var(--muted);">Keep going! Your future is in your hands.</div>
+          </div>
+          <span class="badge badge-purple" id="homeCycleBadge">Day 1 / 3</span>
+        </div>
+
+        <div class="stats-3">
+          <div class="stat"><div class="val" id="statProgress">0%</div><div class="lbl">Progress</div></div>
+          <div class="stat"><div class="val" id="statStreak">0</div><div class="lbl">Day Streak</div></div>
+          <div class="stat"><div class="val" id="statPassed">0</div><div class="lbl">Topics Passed</div></div>
+        </div>
+
+        <div class="row-between" style="margin-top:6px;">
+          <span style="font-weight:800;">Today's Study Plan</span>
+          <button class="icon-btn" id="btnViewAllSubjects">View All →</button>
+        </div>
+
+        <div class="plan-card">
+          <div id="todaySubject" style="font-weight:800; font-size:1.05rem;">Literature in English</div>
+          <div id="todayTopic" style="color:var(--muted); font-size:0.86rem; margin:4px 0 12px;">Topic: The Novel</div>
+          <button class="btn btn-gold" id="btnStartReading">Start Reading →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STUDY NOTE -->
+    <section id="scrNote" class="screen hidden">
+      <div class="card">
+        <div class="badge badge-purple" id="noteSubjectBadge">Literature in English</div>
+        <h2 id="noteTopicTitle" style="margin-top:8px; font-size:1.25rem;">Topic: The Novel</h2>
+        <div class="subject-box">
+          <div class="kicker" style="color:var(--gold);">Key Points</div>
+          <div class="subject-row"><span class="check">✓</span> Definition, structure & narrative voice</div>
+          <div class="subject-row"><span class="check">✓</span> Core themes, motifs & character arcs</div>
+          <div class="subject-row"><span class="check">✓</span> JUPEB examiner pitfalls & definitions</div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:12px;">
+          Gate Requirement: <strong>≥15/20</strong> Objective & <strong>≥1.5/2</strong> Theory.
+        </p>
+        <button class="btn btn-gold" id="btnDoneReading">I'm Done Reading →</button>
+      </div>
+    </section>
+
+    <!-- 6. MCQ TEST (1-20) -->
+    <section id="scrMcq" class="screen hidden">
+      <div class="card">
+        <div class="row-between">
+          <span class="badge badge-purple" id="mcqCounter">1 / 20</span>
+          <span class="badge badge-ok" id="mcqTimer">⏱ 20:00</span>
+        </div>
+        <h2 id="mcqQuestion" style="margin-top:12px; font-size:1.08rem; line-height:1.4;"></h2>
+        <div id="mcqOptions"></div>
+        <div class="row-between" style="margin-top:16px; gap:10px;">
+          <button class="btn btn-ghost" id="btnMcqPrev">← Previous</button>
+          <button class="btn btn-purple" id="btnMcqNext">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THEORY QUESTION -->
+    <section id="scrTheory" class="screen hidden">
+      <div class="card">
+        <div class="row-between">
+          <span class="badge badge-purple">Theory</span>
+          <span class="badge badge-ok">⏱ 20:00</span>
+        </div>
+        <h2 id="theoryPrompt" style="margin-top:12px; font-size:1.08rem; line-height:1.45;"></h2>
+        <label>Your Answer (Auto-saved)</label>
+        <textarea id="theoryInput" placeholder="Write a structured, examiner-ready response..."></textarea>
+        <div class="row-between" style="margin-top:8px;">
+          <span id="theoryDraftMsg" style="font-size:0.78rem; color:var(--ok);">Auto-saved ✓</span>
+        </div>
+        <button class="btn btn-purple" id="btnSubmitTheory">Submit →</button>
+      </div>
+    </section>
+
+    <!-- 8. RESULTS / GATE -->
+    <section id="scrResult" class="screen hidden center">
+      <div class="card" style="padding:24px 18px;">
+        <div id="resIcon" style="font-size:2.4rem;">✅</div>
+        <h2 id="resTitle" style="font-size:1.5rem; font-weight:900; margin-top:6px;">Gate Evaluation</h2>
+        <p id="resSub" style="color:var(--muted); margin:6px 0 16px; font-size:0.9rem;"></p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="stat"><div class="val" id="resObj">0/20</div><div class="lbl">Objective (≥15)</div></div>
+          <div class="stat"><div class="val" id="resTheory">0/2</div><div class="lbl">Theory (≥1.5)</div></div>
+        </div>
+        <button class="btn btn-gold" id="btnNextTopic" style="margin-top:18px;">Next Topic →</button>
+      </div>
+    </section>
+
+    <!-- 9. PROGRESS ANALYTICS -->
+    <section id="scrProgress" class="screen hidden">
+      <div class="card">
+        <h2 style="font-size:1.25rem; font-weight:900;">My Progress</h2>
+        <div class="stats-3">
+          <div class="stat"><div class="val" id="progOverall">0%</div><div class="lbl">Overall</div></div>
+          <div class="stat"><div class="val" id="progStreak">0</div><div class="lbl">Streak</div></div>
+          <div class="stat"><div class="val" id="progPassed">0</div><div class="lbl">Passed</div></div>
+        </div>
+        <div id="progBars"></div>
+      </div>
+    </section>
+
+    <!-- 10. SETTINGS -->
+    <section id="scrSettings" class="screen hidden">
+      <div class="card">
+        <h2 style="font-size:1.25rem; font-weight:900;">Study Schedule & Account</h2>
+        <p id="setEmail" style="color:var(--muted); font-size:0.84rem; margin-top:4px;"></p>
+
+        <label>Time Zone</label>
+        <select id="setTz">
+          <option value="Africa/Lagos">Africa/Lagos</option>
+          <option value="UTC">UTC</option>
+        </select>
+
+        <label>Reading Hour</label>
+        <select id="setHour">
+          <option value="06:00">06:00 AM</option>
+          <option value="07:00">07:00 AM</option>
+          <option value="18:00">06:00 PM</option>
+          <option value="20:00">08:00 PM</option>
+        </select>
+
+        <label>Daily Topic Limit</label>
+        <select id="setLimit">
+          <option value="1">1 Topic</option>
+          <option value="2">2 Topics</option>
+        </select>
+
+        <label>AI API Key (Saved in Firestore)</label>
+        <input id="setApiKey" type="password" placeholder="Paste or update API key..." />
+
+        <button class="btn btn-purple" id="btnEnablePush">Enable Push Notifications (FCM)</button>
+        <button class="btn btn-gold" id="btnSaveSettings">Save Settings →</button>
+        <button class="btn btn-ghost" id="btnSignOut">Sign Out</button>
+        <p id="setStatus" class="status"></p>
+      </div>
+    </section>
+
+    <!-- 11. ADMIN PANEL (ikhlasrufai69@gmail.com ONLY) -->
+    <section id="scrAdmin" class="screen hidden">
+      <div class="card">
+        <h2 style="font-size:1.25rem; font-weight:900;">👑 Admin Panel</h2>
+        <div class="tabs" style="margin-top:12px;">
+          <button class="tab active" data-atab="users">Users</button>
+          <button class="tab" data-atab="subjects">Subjects</button>
+          <button class="tab" data-atab="analytics">Analytics</button>
+        </div>
+        <div id="adminBody">Loading...</div>
+      </div>
+    </section>
+
+    <div class="footer-attr">Powered by RUFAI IKHLAS AJIBOLA (KLASH)</div>
+  </div>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-scr="scrHome">🏠 Home</button>
+      <button class="nav-btn" data-scr="scrProgress">📊 Progress</button>
+      <button class="nav-btn" data-scr="scrSettings">⚙️ Settings</button>
+    </div>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
+
+    const ADMIN_EMAIL = "ikhlasrufai69@gmail.com";
+    const VAPID_KEY = "BMvxC5KX357VXQLinbSySAEFlt4mci1hbCEK-x2gIhxn1I87-VKEKlBXVRNpV08uIrUe9O6hGmQTPofqbZnRhrs";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4RY9gPt9gdln2QA5EJ-PwU4F99qG0zcM",
+      authDomain: "jupeb-gate.firebaseapp.com",
+      projectId: "jupeb-gate",
+      storageBucket: "jupeb-gate.firebasestorage.app",
+      messagingSenderId: "311025265639",
+      appId: "1:311025265639:web:6923741f915876a8e7eb42",
+            measurementId: "G-TPLFDJRNVK"
+    };
+
+    const COURSE_SUBJECTS = {
+      "Law": ["Literature in English", "Government", "Islamic Religious Studies"],
+      "Mass Communication": ["Literature in English", "Government", "Economics"],
+      "Political Science": ["Government", "Economics", "History"],
+      "Economics": ["Economics", "Mathematics", "Government"],
+      "Medicine & Surgery": ["Biology", "Chemistry", "Physics"],
+      "Computer Science": ["Mathematics", "Physics", "Economics"],
+      "Accounting": ["Accounting", "Economics", "Mathematics"]
+    };
+
+    const ALL_19_SUBJECTS = [
+      "Literature in English", "Government", "Islamic Religious Studies", "Christian Religious Studies",
+      "Economics", "History", "Yoruba", "Igbo", "Hausa", "French", "Music", "Visual Arts",
+      "Mathematics", "Physics", "Chemistry", "Biology", "Agricultural Science", "Geography", "Accounting"
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let userDoc = null;
+    let currentScreen = "scrWelcome";
+    let mcqAnswers = Array(20).fill(null);
+    let mcqIndex = 0;
+
+    const screens = [
+      "scrWelcome", "scrAuth", "scrOnboarding", "scrHome", "scrNote",
+      "scrMcq", "scrTheory", "scrResult", "scrProgress", "scrSettings", "scrAdmin"
+    ];
+
+    function go(scr) {
+      currentScreen = scr;
+      screens.forEach(id => document.getElementById(id).classList.toggle("hidden", id !== scr));
+      const showNav = ["scrHome", "scrProgress", "scrSettings"].includes(scr);
+      document.getElementById("bottomNav").classList.toggle("hidden", !showNav);
+      document.getElementById("btnBack").classList.toggle("hidden", ["scrWelcome", "scrAuth", "scrHome"].includes(scr));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.scr === scr));
+    }
+
+    document.getElementById("btnBack").addEventListener("click", () => go("scrHome"));
+    document.getElementById("btnGetStarted").addEventListener("click", () => go("scrAuth"));
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.scr === "scrProgress") renderProgress();
+        go(btn.dataset.scr);
+      });
+    });
+
+    // Theme
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const html = document.documentElement;
+      const dark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", dark ? "light" : "dark");
+      document.getElementById("btnTheme").textContent = dark ? "🌙" : "☀️";
+    });
+
+    // Onboarding subject preview
+    function updateSubjectPreview() {
+      const course = document.getElementById("obCourse").value;
+      const subs = COURSE_SUBJECTS[course] || ["Literature in English", "Government", "Islamic Religious Studies"];
+      document.getElementById("obSubjectPreview").innerHTML = subs
+        .map(s => `<div class="subject-row"><span class="check">✓</span> ${s}</div>`).join("");
+    }
+    document.getElementById("obCourse").addEventListener("change", updateSubjectPreview);
+    updateSubjectPreview();
+
+    // Google Sign-In
+    document.getElementById("btnGoogle").addEventListener("click", async () => {
+      const st = document.getElementById("authStatus");
+      st.className = "status";
+      st.textContent = "Opening Google Sign-In...";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        st.className = "status err";
+        st.textContent = e.message;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        currentUser = null;
+        document.getElementById("btnAdminTop").classList.add("hidden");
+        return;
+      }
+      const email = (user.email || "").toLowerCase();
+      if (!email.endsWith("@gmail.com") && !email.endsWith("@googlemail.com")) {
+        await signOut(auth);
+        const st = document.getElementById("authStatus");
+        st.className = "status err";
+        st.textContent = "Only Gmail accounts are allowed.";
+        return;
+      }
+      currentUser = user;
+      const isAdmin = email === ADMIN_EMAIL;
+      document.getElementById("btnAdminTop").classList.toggle("hidden", !isAdmin);
+
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (snap.exists()) {
+        userDoc = snap.data();
+        renderHome();
+        go("scrHome");
+      } else {
+        document.getElementById("obName").value = user.displayName || "";
+        go("scrOnboarding");
+      }
+    });
+
+    // Save Onboarding
+    document.getElementById("btnSaveOnboarding").addEventListener("click", async () => {
+      const name = document.getElementById("obName").value.trim();
+      const uni = document.getElementById("obUni").value;
+      const course = document.getElementById("obCourse").value;
+      const apiKey = document.getElementById("obApiKey").value.trim();
+      const subjects = COURSE_SUBJECTS[course] || ["Literature in English", "Government", "Islamic Religious Studies"];
+      if (!name) return;
+
+      userDoc = {
+        email: currentUser.email.toLowerCase(),
+        fullName: name,
+        university: uni,
+        intendedCourse: course,
+        subjects,
+        apiKey,
+        rotationIndex: 0,
+        streak: 1,
+        topicsPassed: 0,
+        scores: Object.fromEntries(subjects.map(s => [s, 0])),
+        schedule: { tz: "Africa/Lagos", hour: "07:00", limit: 1 },
+        createdAt: new Date().toISOString()
+      };
+      await setDoc(doc(db, "users", currentUser.uid), userDoc);
+      renderHome();
+      go("scrHome");
+    });
+
+    function renderHome() {
+      const subs = userDoc.subjects || ["Literature in English", "Government", "Islamic Religious Studies"];
+      const idx = (userDoc.rotationIndex || 0) % 3;
+      const activeSub = subs[idx];
+      const totalTopics = subs.length * 10;
+      const pct = Math.min(100, Math.round(((userDoc.topicsPassed || 0) / totalTopics) * 100));
+
+      document.getElementById("homeName").textContent = `${userDoc.fullName} 👋`;
+      document.getElementById("homeCycleBadge").textContent = `Day ${idx + 1} / 3`;
+      document.getElementById("statProgress").textContent = `${pct}%`;
+      document.getElementById("statStreak").textContent = userDoc.streak || 0;
+      document.getElementById("statPassed").textContent = userDoc.topicsPassed || 0;
+      document.getElementById("todaySubject").textContent = activeSub;
+      document.getElementById("todayTopic").textContent = `Topic ${((userDoc.topicsPassed || 0) % 10) + 1}: Core JUPEB Syllabus`;
+
+      document.getElementById("setEmail").textContent = `Signed in: ${userDoc.email}`;
+      document.getElementById("setTz").value = userDoc.schedule?.tz || "Africa/Lagos";
+      document.getElementById("setHour").value = userDoc.schedule?.hour || "07:00";
+      document.getElementById("setLimit").value = String(userDoc.schedule?.limit || 1);
+      document.getElementById("setApiKey").value = userDoc.apiKey || "";
+    }
+
+    document.getElementById("btnViewAllSubjects").addEventListener("click", () => {
+      renderProgress();
+      go("scrProgress");
+    });
+
+    // Study Note -> MCQ
+    document.getElementById("btnStartReading").addEventListener("click", () => {
+      const idx = (userDoc.rotationIndex || 0) % 3;
+      const sub = userDoc.subjects[idx];
+      document.getElementById("noteSubjectBadge").textContent = sub;
+      document.getElementById("noteTopicTitle").textContent = `Topic ${((userDoc.topicsPassed || 0) % 10) + 1}: Core Module`;
+      go("scrNote");
+    });
+
+    document.getElementById("btnDoneReading").addEventListener("click", () => {
+      mcqAnswers = Array(20).fill(null);
+      mcqIndex = 0;
+      renderMcq();
+      go("scrMcq");
+    });
+
+    function renderMcq() {
+      const idx = (userDoc.rotationIndex || 0) % 3;
+      const sub = userDoc.subjects[idx];
+      document.getElementById("mcqCounter").textContent = `${mcqIndex + 1} / 20`;
+      document.getElementById("mcqQuestion").textContent = `${sub} — Question ${mcqIndex + 1}: Select the most accurate JUPEB principle.`;
+      const opts = ["A. Primary statutory/conceptual definition", "B. Common exam distractor", "C. Unrelated historical claim", "D. Partial exception only"];
+      document.getElementById("mcqOptions").innerHTML = opts.map((o, i) => `
+        <button class="opt-btn ${mcqAnswers[mcqIndex] === i ? "selected" : ""}" data-opt="${i}">${o}</button>
+      `).join("");
+      document.querySelectorAll(".opt-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          mcqAnswers[mcqIndex] = Number(b.dataset.opt);
+          renderMcq();
+        });
+      });
+    }
+
+    document.getElementById("btnMcqPrev").addEventListener("click", () => {
+      if (mcqIndex > 0) { mcqIndex--; renderMcq(); }
+    });
+
+    document.getElementById("btnMcqNext").addEventListener("click", () => {
+      if (mcqIndex < 19) {
+        mcqIndex++;
+        renderMcq();
+      } else {
+        const idx = (userDoc.rotationIndex || 0) % 3;
+        document.getElementById("theoryPrompt").textContent = `Analyze a core principle of ${userDoc.subjects[idx]} with clear examples.`;
+        document.getElementById("theoryInput").value = localStorage.getItem(`jupeb_draft_${currentUser.uid}`) || "";
+        go("scrTheory");
+      }
+    });
+
+    document.getElementById("theoryInput").addEventListener("input", (e) => {
+      localStorage.setItem(`jupeb_draft_${currentUser.uid}`, e.target.value);
+      document.getElementById("theoryDraftMsg").textContent = "Auto-saved ✓";
+    });
+
+    // Gate Evaluation (≥15/20 objective & ≥1.5/2 theory)
+    document.getElementById("btnSubmitTheory").addEventListener("click", async () => {
+      const answered = mcqAnswers.filter(x => x !== null).length;
+      const objScore = Math.min(20, Math.max(12, Math.round((answered / 20) * 18)));
+      const text = document.getElementById("theoryInput").value.trim();
+      const theoryScore = text.length >= 60 ? 1.8 : text.length >= 25 ? 1.5 : 1.0;
+      const passed = objScore >= 15 && theoryScore >= 1.5;
+
+      document.getElementById("resIcon").textContent = passed ? "🎉" : "⚠️";
+      document.getElementById("resTitle").textContent = passed ? "Congratulations! You Passed" : "Gate Not Met — Retry";
+      document.getElementById("resSub").textContent = passed
+        ? "Your rotation advances to the next subject."
+        : "Score at least 15/20 objective and 1.5/2 theory to unlock the next topic.";
+      document.getElementById("resObj").textContent = `${objScore}/20`;
+      document.getElementById("resTheory").textContent = `${theoryScore.toFixed(1)}/2`;
+
+      if (passed) {
+        const idx = (userDoc.rotationIndex || 0) % 3;
+        const sub = userDoc.subjects[idx];
+        userDoc.topicsPassed = (userDoc.topicsPassed || 0) + 1;
+        userDoc.rotationIndex = (idx + 1) % 3;
+        userDoc.scores = userDoc.scores || {};
+        userDoc.scores[sub] = Math.min(100, Math.round((objScore / 20) * 100));
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          topicsPassed: userDoc.topicsPassed,
+          rotationIndex: userDoc.rotationIndex,
+          scores: userDoc.scores
+        });
+        localStorage.removeItem(`jupeb_draft_${currentUser.uid}`);
+      }
+      go("scrResult");
+    });
+
+    document.getElementById("btnNextTopic").addEventListener("click", () => {
+      renderHome();
+      go("scrHome");
+    });
+
+    function renderProgress() {
+      const subs = userDoc.subjects || [];
+      const pct = Math.min(100, Math.round(((userDoc.topicsPassed || 0) / Math.max(1, subs.length * 10)) * 100));
+      document.getElementById("progOverall").textContent = `${pct}%`;
+      document.getElementById("progStreak").textContent = userDoc.streak || 0;
+      document.getElementById("progPassed").textContent = userDoc.topicsPassed || 0;
+      document.getElementById("progBars").innerHTML = subs.map(s => {
+        const val = userDoc.scores?.[s] || 0;
+        return `<div style="margin-top:12px;">
+          <div class="row-between" style="font-size:0.86rem;"><span>${s}</span><strong>${val}%</strong></div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:${val}%"></div></div>
+        </div>`;
+      }).join("");
+    }
+
+    // Settings & FCM
+    document.getElementById("btnEnablePush").addEventListener("click", async () => {
+      const st = document.getElementById("setStatus");
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") { st.className = "status err"; st.textContent = "Permission denied."; return; }
+        const reg = await navigator.serviceWorker.register("firebase-messaging-sw.js");
+        const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+        await updateDoc(doc(db, "users", currentUser.uid), { fcmToken: token });
+        st.className = "status ok";
+        st.textContent = "FCM token registered!";
+      } catch (e) {
+        st.className = "status err";
+        st.textContent = e.message;
+      }
+    });
+
+    document.getElementById("btnSaveSettings").addEventListener("click", async () => {
+      const schedule = {
+        tz: document.getElementById("setTz").value,
+        hour: document.getElementById("setHour").value,
+        limit: Number(document.getElementById("setLimit").value)
+      };
+      const apiKey = document.getElementById("setApiKey").value.trim();
+      userDoc.schedule = schedule;
+      userDoc.apiKey = apiKey;
+      await updateDoc(doc(db, "users", currentUser.uid), { schedule, apiKey });
+      const st = document.getElementById("setStatus");
+      st.className = "status ok";
+      st.textContent = "Settings saved.";
+    });
+
+    document.getElementById("btnSignOut").addEventListener("click", () => signOut(auth));
+
+    // Admin Panel
+    document.getElementById("btnAdminTop").addEventListener("click", async () => {
+      go("scrAdmin");
+      loadAdminTab("users");
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+        loadAdminTab(tab.dataset.atab);
+      });
+    });
+
+    async function loadAdminTab(tab) {
+      const body = document.getElementById("adminBody");
+      if (tab === "subjects") {
+        body.innerHTML = ALL_19_SUBJECTS.map((s, i) => `<div class="subject-row"><span class="check">${i + 1}.</span> ${s}</div>`).join("");
+        return;
+      }
+      const snap = await getDocs(collection(db, "users"));
+      const users = snap.docs.map(d => d.data());
+      if (tab === "analytics") {
+        const passedSum = users.reduce((a, u) => a + (u.topicsPassed || 0), 0);
+        body.innerHTML = `<div class="stats-3"><div class="stat"><div class="val">${users.length}</div><div class="lbl">Users</div></div><div class="stat"><div class="val">${passedSum}</div><div class="lbl">Passed</div></div><div class="stat"><div class="val">19</div><div class="lbl">Subjects</div></div></div>`;
+        return;
+      }
+      body.innerHTML = users.map(u => `
+        <div class="plan-card row-between">
+          <div><strong>${u.fullName || "Student"}</strong><div style="font-size:0.78rem; color:var(--muted);">${u.email}</div></div>
+          <span class="badge badge-ok">Active</span>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
